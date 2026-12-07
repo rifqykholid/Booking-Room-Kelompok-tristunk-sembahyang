@@ -3,10 +3,34 @@ import { api, clearSession, getStoredSession, saveSession } from './api/client.j
 import AdminDashboard from './components/AdminDashboard.jsx';
 import LoginView from './components/LoginView.jsx';
 import StudentDashboard from './components/StudentDashboard.jsx';
+import TeamProfileView from './components/TeamProfileView.jsx';
 
 export default function App() {
   const [session, setSession] = useState(() => getStoredSession());
   const [verifying, setVerifying] = useState(() => Boolean(getStoredSession()));
+  const [showTeamProfile, setShowTeamProfile] = useState(
+    () => window.location.hash === '#profil'
+  );
+
+  useEffect(() => {
+    function handleHashChange() {
+      setShowTeamProfile(window.location.hash === '#profil');
+    }
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  function openTeamProfile() {
+    window.location.hash = 'profil';
+    setShowTeamProfile(true);
+  }
+
+  function closeTeamProfile() {
+    if (window.location.hash === '#profil') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    setShowTeamProfile(false);
+  }
 
   useEffect(() => {
     if (!session?.token) {
@@ -58,8 +82,22 @@ export default function App() {
     );
   }
 
+  if (showTeamProfile) {
+    return (
+      <TeamProfileView
+        onBack={closeTeamProfile}
+        backLabel={session ? 'Kembali ke Dashboard' : 'Kembali ke Login'}
+      />
+    );
+  }
+
   if (!session) {
-    return <LoginView onAuthenticated={handleAuthenticated} />;
+    return (
+      <LoginView
+        onAuthenticated={handleAuthenticated}
+        onOpenTeamProfile={openTeamProfile}
+      />
+    );
   }
 
   const { user } = session;

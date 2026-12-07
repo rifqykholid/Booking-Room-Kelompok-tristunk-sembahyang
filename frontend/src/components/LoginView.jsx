@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api/client.js';
 
-export default function LoginView({ onAuthenticated }) {
+export default function LoginView({ onAuthenticated, onOpenTeamProfile }) {
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -146,6 +146,17 @@ export default function LoginView({ onAuthenticated }) {
               Demo Admin
             </button>
           </div>
+        </div>
+
+        <div className="demo-box" style={{ marginTop: '0.9rem' }}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            style={{ width: '100%' }}
+            onClick={onOpenTeamProfile}
+          >
+            Lihat Profil Anggota Kelompok
+          </button>
         </div>
       </div>
     </div>
