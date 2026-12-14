@@ -1,5 +1,4 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, '') || 'http://localhost:3001';
+export const API_BASE_URL = import.meta.env.VITE_API_URL.replace(/\/$/, '');
 
 const TOKEN_KEY = 'booking_ruang_token';
 const USER_KEY = 'booking_ruang_user';

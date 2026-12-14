@@ -1,7 +1,5 @@
 import crypto from 'node:crypto';
-
-const TOKEN_SECRET = process.env.AUTH_SECRET || 'booking-ruang-belajar-dev-secret';
-const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
+import { config } from '../config.js';
 
 /**
  * Hash a plaintext password using scrypt with a random 16-byte salt.
@@ -40,11 +38,11 @@ export function signToken(user) {
     email: user.email,
     name: user.name,
     role: user.role,
-    exp: Date.now() + TOKEN_TTL_MS,
+    exp: Date.now() + config.tokenTtlMs,
   };
   const encoded = Buffer.from(JSON.stringify(payload)).toString('base64url');
   const sig = crypto
-    .createHmac('sha256', TOKEN_SECRET)
+    .createHmac('sha256', config.authSecret)
     .update(encoded)
     .digest('base64url');
   return `${encoded}.${sig}`;
@@ -61,7 +59,7 @@ export function verifyToken(token) {
   if (parts.length !== 2) return null;
   const [encoded, sig] = parts;
   const expectedSig = crypto
-    .createHmac('sha256', TOKEN_SECRET)
+    .createHmac('sha256', config.authSecret)
     .update(encoded)
     .digest('base64url');
 

@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { api } from '../api/client.js';
 
+const DEMO_STUDENT_PASSWORD = import.meta.env.VITE_DEMO_STUDENT_PASSWORD;
+const DEMO_ADMIN_PASSWORD = import.meta.env.VITE_DEMO_ADMIN_PASSWORD;
+
 export default function LoginView({ onAuthenticated, onOpenTeamProfile }) {
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
@@ -126,27 +129,29 @@ export default function LoginView({ onAuthenticated, onOpenTeamProfile }) {
           </button>
         </form>
 
-        <div className="demo-box">
-          <p className="demo-title">Masuk cepat dengan akun demo:</p>
-          <div className="demo-actions">
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={loading}
-              onClick={() => quickLogin('budi@mahasiswa.ac.id', 'mhs123')}
-            >
-              Demo Mahasiswa
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={loading}
-              onClick={() => quickLogin('admin@kampus.ac.id', 'admin123')}
-            >
-              Demo Admin
-            </button>
+        {DEMO_STUDENT_PASSWORD && DEMO_ADMIN_PASSWORD && (
+          <div className="demo-box">
+            <p className="demo-title">Masuk cepat dengan akun demo:</p>
+            <div className="demo-actions">
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={loading}
+                onClick={() => quickLogin('budi@mahasiswa.ac.id', DEMO_STUDENT_PASSWORD)}
+              >
+                Demo Mahasiswa
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={loading}
+                onClick={() => quickLogin('admin@kampus.ac.id', DEMO_ADMIN_PASSWORD)}
+              >
+                Demo Admin
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="demo-box" style={{ marginTop: '0.9rem' }}>
           <button

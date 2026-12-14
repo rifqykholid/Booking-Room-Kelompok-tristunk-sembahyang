@@ -618,7 +618,7 @@ export default function AdminDashboard({ currentUser }) {
               </div>
               <div className="field">
                 <label htmlFor="user-pass">
-                  {editingUser ? 'Kata Sandi Baru (opsional)' : 'Kata Sandi (default: mhs123)'}
+                  {editingUser ? 'Kata Sandi Baru (opsional)' : 'Kata Sandi (kosongkan untuk default)'}
                 </label>
                 <input
                   id="user-pass"

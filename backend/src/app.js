@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express from 'express';
+import { config } from './config.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createBookingsRouter } from './routes/bookings.js';
 import { createRoomsRouter } from './routes/rooms.js';
@@ -13,7 +14,7 @@ import { attachOptionalUser } from './utils/auth.js';
 export function createApp(db) {
   const app = express();
 
-  app.use(cors());
+  app.use(cors({ origin: config.corsOrigins }));
   app.use(express.json());
   app.use(attachOptionalUser);
 

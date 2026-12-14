@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { config } from '../config.js';
 import { hashPassword, requireAuth, requireRole } from '../utils/auth.js';
 
 const VALID_ROLES = new Set(['student', 'admin']);
@@ -35,7 +36,7 @@ export function createUsersRouter(db) {
     const name = String(req.body?.name ?? '').trim();
     const email = String(req.body?.email ?? '').trim().toLowerCase();
     const role = String(req.body?.role ?? 'student').trim();
-    const password = String(req.body?.password ?? 'mhs123');
+    const password = String(req.body?.password ?? config.defaultUserPassword);
 
     if (!name || !email) {
       return res.status(400).json({ error: 'Nama dan email wajib diisi.' });

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { config } from './config.js';
 import { hashPassword } from './utils/auth.js';
 
 /**
@@ -47,12 +48,12 @@ export function createDatabase(dbPath) {
     );
   `);
 
-  seedInitialData(db);
+  if (config.seedDemoData) seedInitialData(db);
   return db;
 }
 
 /**
- * Seed default users, rooms, and sample bookings when database is freshly created.
+ * Seed default users, rooms, and sample bookings when database is freshly created (SEED_DEMO_DATA=true).
  * @param {DatabaseSync} db
  */
 function seedInitialData(db) {
@@ -61,9 +62,9 @@ function seedInitialData(db) {
     const insertUser = db.prepare(
       'INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)'
     );
-    insertUser.run('Admin Kampus', 'admin@kampus.ac.id', hashPassword('admin123'), 'admin');
-    insertUser.run('Budi Santoso', 'budi@mahasiswa.ac.id', hashPassword('mhs123'), 'student');
-    insertUser.run('Siti Rahma', 'siti@mahasiswa.ac.id', hashPassword('mhs123'), 'student');
+    insertUser.run('Admin Kampus', 'admin@kampus.ac.id', hashPassword(config.seedAdminPassword), 'admin');
+    insertUser.run('Budi Santoso', 'budi@mahasiswa.ac.id', hashPassword(config.seedStudentPassword), 'student');
+    insertUser.run('Siti Rahma', 'siti@mahasiswa.ac.id', hashPassword(config.seedStudentPassword), 'student');
   }
 
   const roomCount = db.prepare('SELECT COUNT(*) AS count FROM rooms').get().count;

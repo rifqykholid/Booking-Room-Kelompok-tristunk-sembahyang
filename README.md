@@ -29,33 +29,63 @@ Aplikasi web full-stack untuk pemesanan ruang belajar kampus yang memisahkan **F
 - **Room**: `POST /rooms`, `GET /rooms`, `GET /rooms?date=YYYY-MM-DD`, `GET /rooms/:id`, `PUT /rooms/:id`, `DELETE /rooms/:id`
 - **Booking**: `POST /bookings`, `GET /bookings`, `GET /bookings/:id`, `PUT /bookings/:id`, `DELETE /bookings/:id`
 
-## Akun Demo Bawaan
+## Penerapan Twelve-Factor App
 
-- **Admin**: `admin@kampus.ac.id` / `admin123`
-- **Mahasiswa 1**: `budi@mahasiswa.ac.id` / `mhs123`
-- **Mahasiswa 2**: `siti@mahasiswa.ac.id` / `mhs123`
+| Prinsip | Penerapan |
+| :--- | :--- |
+| Codebase | Front-end dan back-end dilacak dalam satu repositori Git. Kode yang sama dipakai di semua environment, yang berbeda hanya konfigurasinya. |
+| Dependencies | Semua dependency dideklarasikan di `package.json` dengan versi pasti, dikunci oleh `package-lock.json`, diisolasi di `node_modules`, dan dipasang dengan `npm ci`. Versi Node.js dinyatakan di `engines` dan `.nvmrc`. |
+| Config | Konfigurasi dan rahasia dibaca dari environment variable. File `.env` tidak di-commit; contohnya ada di `.env.example`. |
 
 ## Cara Menjalankan di Lokal
 
-### 1. Jalankan Back-end (Port `3001`)
-```bash
-cd backend
-npm install
-npm start
-```
-Back-end berjalan di `http://localhost:3001`.
+Butuh Node.js 22.13 atau lebih baru.
 
-### 2. Jalankan Front-end (Port `5173`)
-Buka terminal baru:
+### 1. Pasang dependency
 ```bash
-cd frontend
-npm install
-npm run dev
+npm run setup
 ```
-Front-end berjalan di `http://localhost:5173` dan berkomunikasi ke back-end melalui `http://localhost:3001` (dapat dikonfigurasi lewat `VITE_API_URL` pada file `.env`).
 
-### 3. Menjalankan Pengujian Otomatis Back-end
+### 2. Siapkan konfigurasi
+Salin file contoh (di Windows CMD gunakan `copy` sebagai pengganti `cp`):
 ```bash
-cd backend
-npm test
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
 ```
+Lalu isi `AUTH_SECRET` di `backend/.env`:
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+### 3. Jalankan (dua terminal)
+```bash
+npm run dev:backend    # http://localhost:3001
+npm run dev:frontend   # http://localhost:5173
+```
+
+### 4. Pengujian
+```bash
+npm run test:backend
+```
+
+## Konfigurasi
+
+| Variabel | Bagian | Keterangan |
+| :--- | :--- | :--- |
+| `PORT` | back-end | Port API |
+| `DB_PATH` | back-end | Lokasi file SQLite |
+| `AUTH_SECRET` | back-end | Kunci penanda tangan token (rahasia) |
+| `TOKEN_TTL_HOURS` | back-end | Masa berlaku token |
+| `CORS_ORIGIN` | back-end | Alamat front-end yang diizinkan |
+| `DEFAULT_USER_PASSWORD` | back-end | Sandi awal pengguna buatan admin |
+| `SEED_DEMO_DATA`, `SEED_*_PASSWORD` | back-end | Data dan akun demo |
+| `VITE_API_URL` | front-end | Alamat API (dibaca saat build) |
+| `FRONTEND_PORT`, `FRONTEND_PREVIEW_PORT` | front-end | Port server Vite |
+| `VITE_DEMO_*_PASSWORD` | front-end | Tombol login cepat. Nilai `VITE_*` terlihat di browser, jadi jangan isi rahasia. |
+
+## Akun Demo
+
+Dibuat saat database masih kosong dan `SEED_DEMO_DATA=true`. Sandi mengikuti nilai di `backend/.env`.
+
+- **Admin**: `admin@kampus.ac.id`
+- **Mahasiswa**: `budi@mahasiswa.ac.id`, `siti@mahasiswa.ac.id`
